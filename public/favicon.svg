@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
+  <!-- Warm background circle -->
+  <circle cx="32" cy="32" r="32" fill="#fffdf8"/>
+  <!-- "yas." wordmark adapted as icon: y letter in Fraunces style + gold dot -->
+  <text x="32" y="46" text-anchor="middle" font-family="Georgia, serif" font-size="38" font-weight="500" fill="#292920" letter-spacing="-3">y</text>
+  <circle cx="48" cy="46" r="4" fill="#f2c84b"/>
+</svg>

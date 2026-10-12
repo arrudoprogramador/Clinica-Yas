@@ -1,0 +1,188 @@
+---
+import { Image } from "astro:assets";
+import ServiceShop from "../components/ServiceShop";
+import SiteLayout from "../layouts/SiteLayout.astro";
+import clinicInterior from "../assets/espaco.jpg";
+import consultation from "../assets/consulta.jpg";
+import doctorPortrait from "../assets/profissional.jpg";
+import { serviceGroups } from "../data/services";
+
+const whatsappUrl = "https://wa.me/5511998110574";
+const currentYear = new Date().getFullYear();
+---
+
+<SiteLayout
+  title="Clínica Yas | Odontologia em São Paulo"
+  description="Conheça a Clínica Yas, os tratamentos e as estimativas de valores. Dra. Yasmim Alencar, cirurgiã-dentista."
+>
+  <header class="site-header">
+    <div class="header-inner site-width">
+      <a class="wordmark" href="#inicio" aria-label="Clínica Yas, início">
+        <span class="wordmark-main">yas<span>.</span></span>
+        <span class="wordmark-sub">odontologia</span>
+      </a>
+
+      <nav aria-label="Navegação principal" class="desktop-nav">
+        <a href="#tratamentos">Tratamentos</a>
+        <a href="#clinica">A clínica</a>
+        <a href="#duvidas">Dúvidas</a>
+      </nav>
+
+      <details class="mobile-nav">
+        <summary aria-label="Abrir menu de navegação">
+          <span aria-hidden="true" class="menu-lines"></span>
+          <span>Menu</span>
+        </summary>
+        <nav aria-label="Navegação móvel" class="mobile-nav-panel">
+          <a href="#tratamentos">Tratamentos</a>
+          <a href="#clinica">A clínica</a>
+          <a href="#duvidas">Dúvidas</a>
+        </nav>
+      </details>
+
+      <a class="button button-dark header-cta" href={whatsappUrl} target="_blank" rel="noopener noreferrer">
+        WhatsApp
+      </a>
+    </div>
+  </header>
+
+  <main id="conteudo">
+    <section aria-labelledby="hero-title" class="hero" id="inicio">
+      <div class="hero-copy">
+        <p class="hero-role">Cirurgiã-dentista</p>
+        <h1 id="hero-title">Dra. Yasmim Alencar</h1>
+        <p class="hero-intro">
+          Selecione tratamentos, confira uma estimativa e envie seu pedido à clínica pelo WhatsApp.
+        </p>
+        <div class="hero-actions">
+          <a class="button button-accent" href="#tratamentos">Conheça os tratamentos</a>
+          
+        </div>
+      </div>
+
+      <figure class="hero-aside">
+        <Image
+          alt="Dra. Yasmim Alencar conversa com uma paciente durante uma consulta odontológica"
+          class="hero-photo"
+          fetchpriority="high"
+          format="avif"
+          height={1073}
+          sizes="(max-width: 780px) 100vw, 52vw"
+          src={consultation}
+          width={1600}
+          widths={[480, 720, 960, 1280]}
+        />
+      </figure>
+    </section>
+
+    <section aria-labelledby="services-title" class="services" id="tratamentos">
+      <div class="site-width">
+        <header class="services-heading">
+          <div>
+            <p class="eyebrow">Tratamentos</p>
+            <h2 class="section-title" id="services-title">Escolha o que gostaria de conversar.</h2>
+          </div>
+          <p class="section-lede">
+            Adicione procedimentos ao pedido para conferir uma estimativa e enviar sua solicitação pelo WhatsApp.
+          </p>
+        </header>
+
+        <ServiceShop client:load groups={serviceGroups} />
+      </div>
+    </section>
+
+    <section aria-labelledby="clinic-title" class="clinic-section" id="clinica">
+      <div class="clinic site-width">
+        <figure class="clinic-photo">
+          <Image
+            alt="Recepção da clínica com sala de espera e balcão de atendimento"
+            format="avif"
+            height={1005}
+            loading="lazy"
+            sizes="(max-width: 780px) 100vw, 54vw"
+            src={clinicInterior}
+            width={1800}
+            widths={[480, 720, 960, 1200]}
+          />
+        </figure>
+        <div class="clinic-copy">
+          <p class="eyebrow">A clínica</p>
+          <h2 class="section-title" id="clinic-title">Um espaço para conversar com calma.</h2>
+          <p class="section-lede">
+            Tire suas dúvidas sobre os tratamentos e os valores. O plano de cuidado é definido após uma avaliação profissional.
+          </p>
+
+          <div class="doctor-note">
+            <Image
+              alt="Dra. Yasmim Alencar"
+              format="webp"
+              height={144}
+              loading="lazy"
+              src={doctorPortrait}
+              width={144}
+            />
+            <p>
+              <strong>Dra. Yasmim Alencar</strong>
+              <span>Cirurgiã-dentista</span>
+            </p>
+          </div>
+
+          <a class="text-link clinic-cta" href={whatsappUrl} target="_blank" rel="noopener noreferrer">
+            Fale com a minha mulher
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <section aria-labelledby="faq-title" class="faq" id="duvidas">
+      <div class="faq-inner site-width">
+        <div>
+          <p class="eyebrow">Informações</p>
+          <h2 class="section-title faq-title" id="faq-title">Antes de marcar.</h2>
+        </div>
+        <div class="faq-list">
+          <details>
+            <summary>Os valores são definitivos?</summary>
+            <p>Não. São estimativas; o valor e o tratamento indicado são definidos após avaliação profissional.</p>
+          </details>
+          <details>
+            <summary>O pedido pelo site confirma uma consulta?</summary>
+            <p>Não. O site prepara uma mensagem para o WhatsApp. A clínica precisa confirmar o horário diretamente com você.</p>
+          </details>
+          <details>
+            <summary>Posso pedir uma avaliação sem selecionar tratamento?</summary>
+            <p>Sim. Você pode iniciar uma conversa com a clínica pelo WhatsApp.</p>
+          </details>
+          <details>
+            <summary>O site armazena as informações do pedido?</summary>
+            <p>Não. As informações preenchidas são usadas apenas para montar a mensagem no WhatsApp; esta página não as envia nem armazena.</p>
+          </details>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-main site-width">
+      <a class="wordmark" href="#inicio" aria-label="Voltar ao início">
+        <span class="wordmark-main">yas<span>.</span></span>
+        <span class="wordmark-sub">odontologia</span>
+      </a>
+      <nav class="footer-nav" aria-label="Links do rodapé">
+        <a href="#tratamentos">Tratamentos</a>
+        <a href="#clinica">A clínica</a>
+        <a href="#duvidas">Dúvidas</a>
+        <a href={whatsappUrl} target="_blank" rel="noopener noreferrer">WhatsApp</a>
+      </nav>
+      <p class="footer-note">Valores estimados. Pedidos de horário dependem da confirmação da clínica pelo WhatsApp.</p>
+      <p class="footer-copy">&copy; {currentYear} Clínica Yas. Todos os direitos reservados.</p>
+    </div>
+  </footer>
+
+  <script>
+    document.querySelector(".mobile-nav-panel")?.addEventListener("click", (event) => {
+      const link = event.target instanceof Element ? event.target.closest("a") : null;
+      link?.closest("details")?.removeAttribute("open");
+    });
+  </script>
+</SiteLayout>
